@@ -12,8 +12,8 @@ export class EnergySaleCompensationService {
 
   private http = inject(HttpClient);
 
-  private energySaleCompensationsUrl: string;
-  private energySaleCompensationsBaseUrl: string;
+  private readonly energySaleCompensationsUrl: string;
+  private readonly energySaleCompensationsBaseUrl: string;
 
   constructor() {
     this.energySaleCompensationsBaseUrl = environment.backendApiHost + '/api/v1';

@@ -11,7 +11,7 @@ export class SummaryPerDayEntryService {
 
   private http = inject(HttpClient);
 
-  private summaryperdayentriesBaseUrl: string;
+  private readonly summaryperdayentriesBaseUrl: string;
 
   constructor() {
     this.summaryperdayentriesBaseUrl = environment.backendApiHost + '/api/v1/';

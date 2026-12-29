@@ -13,7 +13,7 @@ export class DataExportEntryService {
 
   private http = inject(HttpClient);
 
-  private dataexportentriesBaseUrl: string;
+  private readonly dataexportentriesBaseUrl: string;
 
   constructor() {
     this.dataexportentriesBaseUrl = environment.backendApiHost + '/api/v1/';

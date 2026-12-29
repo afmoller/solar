@@ -11,7 +11,7 @@ export class SummaryPerMonthEntryService {
 
   private http = inject(HttpClient);
 
-  private summarypermonthentriesUrl: string;
+  private readonly summarypermonthentriesUrl: string;
 
   constructor() {
     this.summarypermonthentriesUrl = environment.backendApiHost + '/api/v1/getMonthlyAccumulatedValues';

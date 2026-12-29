@@ -12,8 +12,8 @@ export class WeatherService {
 
   private http = inject(HttpClient);
 
-  private weatherUrl: string;
-  private weatherBaseUrl: string;
+  private readonly weatherUrl: string;
+  private readonly weatherBaseUrl: string;
 
   constructor() {
     this.weatherBaseUrl = environment.backendApiHost + '/api/v1';

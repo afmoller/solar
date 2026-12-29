@@ -9,7 +9,7 @@ import { environment } from '../../../environments/environment';
 })
 export class AccumulatedAllEntryService {
 
-  private accumulatedallentriesUrl: string;
+  private readonly accumulatedallentriesUrl: string;
 
   private http = inject(HttpClient);
 

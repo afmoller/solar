@@ -11,8 +11,8 @@ export class AllEntryService {
 
   private http = inject(HttpClient);
 
-  private allentriesUrlDay: string;
-  private allentriesUrlMonth: string;
+  private readonly allentriesUrlDay: string;
+  private readonly allentriesUrlMonth: string;
 
   private baseUrl: string = environment.backendApiHost;
 

@@ -12,8 +12,8 @@ export class EnergyCostService {
 
   private http = inject(HttpClient);
 
-  private energyCostUrl: string;
-  private energyCostBaseUrl: string;
+  private readonly energyCostUrl: string;
+  private readonly energyCostBaseUrl: string;
 
   constructor() {
     this.energyCostBaseUrl = environment.backendApiHost + '/api/v1';

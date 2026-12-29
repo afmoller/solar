@@ -13,9 +13,9 @@ export class ReturnOnInvestmentService {
 
   private http = inject(HttpClient);
 
-  private returnOnInvestmentUrl: string;
-  private returnOnInvestmentBaseUrl: string;
-  private returnOnInvestmentDashboardUrl: string;
+  private readonly returnOnInvestmentUrl: string;
+  private readonly returnOnInvestmentBaseUrl: string;
+  private readonly returnOnInvestmentDashboardUrl: string;
 
   constructor() {
     this.returnOnInvestmentBaseUrl = environment.backendApiHost + '/api/v1';

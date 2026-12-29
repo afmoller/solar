@@ -11,8 +11,8 @@ export class WeatherAllEntryService {
 
   private http = inject(HttpClient);
 
-  private service: string;
-  
+  private readonly service: string;
+
   private baseUrl: string = environment.backendApiHost;
 
   constructor() {

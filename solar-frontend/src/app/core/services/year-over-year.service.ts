@@ -11,7 +11,7 @@ export class YearOverYearEntryService {
 
   private http = inject(HttpClient);
 
-  private yearoveryearUrl: string;
+  private readonly yearoveryearUrl: string;
 
   constructor() {
     this.yearoveryearUrl = environment.backendApiHost + '/api/v1/getAggregatedMonthValues';
