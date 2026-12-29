@@ -35,3 +35,5 @@
 /solar-docker/target/classes/frontend/config/nginx.conf
 /solar-docker/target/maven-archiver/pom.properties
 /solar-docker/target/solar-docker-1.0.0-SNAPSHOT.jar
+/solar-docker/target/maven-status/maven-compiler-plugin/compile/default-compile/dependencies.lst
+/solar-docker/target/maven-status/maven-compiler-plugin/testCompile/default-testCompile/dependencies.lst
