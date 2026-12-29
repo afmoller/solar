@@ -1,12 +1,12 @@
 <div class="content-container">
-  
+
   <div>
     <h4>Data import procedure</h4>
   </div>
 
   <u>File import</u>
 
-  <input 
+  <input
     type="file"
     class="file-input"
     [accept]="requiredFileType"
@@ -21,13 +21,13 @@
   </div>
 
   <div class="progress">
-    @if(uploadProgress) {
-      <mat-progress-bar class="progress-bar" mode="determinate" [value]="uploadProgress"></mat-progress-bar>
+    @if(uploadProgress()) {
+      <mat-progress-bar class="progress-bar" mode="determinate" [value]="uploadProgress()"></mat-progress-bar>
     }
   </div>
 
   <div>
-    @if(fileName) {
+    @if(fileName()) {
       <b>Result:</b>
       <table>
         <tr class="table-row">
@@ -36,32 +36,32 @@
         </tr>
         <tr class="table-row">
           <td class="table-cell">File import</td>
-          <td class="table-cell">{{fileName}}</td>
+          <td class="table-cell">{{fileName()}}</td>
         </tr>
         <tr class="table-row">
           <td class="table-cell">Number of entries imported</td>
-          <td class="table-cell">{{csvImportResult?.numberOfImportedEntries}}</td>
+          <td class="table-cell">{{csvImportResult()?.numberOfImportedEntries}}</td>
         </tr>
         <tr class="table-row">
           <td class="table-cell">Timestamp of first entry in file</td>
-          <td class="table-cell">{{csvImportResult?.timestampOfFirstEntry}}</td>
+          <td class="table-cell">{{csvImportResult()?.timestampOfFirstEntry}}</td>
         </tr>
         <tr class="table-row">
           <td class="table-cell">Timestamp of last entry in file</td>
-          <td class="table-cell">{{csvImportResult?.timestampOfLastEntry}}</td>
+          <td class="table-cell">{{csvImportResult()?.timestampOfLastEntry}}</td>
         </tr>
       </table>
     }
   </div>
-  
+
   <br/>
-  
+
   <div>
     <u>Data aggregation</u>
   </div>
-  
-  <br/>  
-  
+
+  <br/>
+
   <div>
     <b>Step 1:</b> Select aggregation month
     <div></div>
@@ -73,7 +73,7 @@
         }
       </mat-select>
     </mat-form-field>
-    
+
     <mat-form-field>
       <mat-label>Month</mat-label>
       <mat-select [(value)]="selectedMonth">
@@ -83,16 +83,16 @@
       </mat-select>
     </mat-form-field>
   </div>
-  
+
   <div>
     <b>Step 2:</b> Start aggregation
     <button (click)="aggregate()" [disabled]="aggregationDisabled()">
       <mat-icon><mat-icon>play_arrow</mat-icon></mat-icon>
     </button>
   </div>
-  
+
   <div>
-    @if(aggregationResult) {
+    @if(aggregationResult()) {
       <b>Result:</b>
       <table>
         <tr class="table-row">
@@ -105,10 +105,10 @@
         </tr>
         <tr class="table-row">
           <td class="table-cell">Number of entries aggregated</td>
-          <td class="table-cell">{{aggregationResult}}</td>
+          <td class="table-cell">{{aggregationResult()}}</td>
         </tr>
       </table>
     }
   </div>
 
-</div>  
+</div>

@@ -1,5 +1,5 @@
 import { Subscription, finalize } from 'rxjs';
-import { Component, Input, inject, ChangeDetectionStrategy } from '@angular/core';
+import { Component, Input, inject, signal, WritableSignal} from '@angular/core';
 import { ReactiveFormsModule } from '@angular/forms';
 import { MatIconModule } from '@angular/material/icon';
 import { MatButtonModule } from '@angular/material/button';
@@ -25,7 +25,6 @@ interface Month {
     selector: 'app-csvimport',
     templateUrl: './csvimport.component.html',
     styleUrls: ['./csvimport.component.scss'],
-    changeDetection: ChangeDetectionStrategy.Eager,
     imports: [
         MatIconModule,
         MatButtonModule,
@@ -45,6 +44,7 @@ export class CsvImportComponent  {
     {value: 2024, viewValue: '2024'},
     {value: 2025, viewValue: '2025'},
     {value: 2026, viewValue: '2026'},
+    {value: 2027, viewValue: '2027'}
   ];
 
   months: Month[] = [
@@ -67,26 +67,25 @@ export class CsvImportComponent  {
   @Input()
   requiredFileType:string;
 
-  fileName = '';
-  uploadProgress:number;
-  aggregationResult?: number;
+  fileName : WritableSignal<string> = signal<string>('');
+  uploadProgress: WritableSignal<number>  = signal<number>(0);
+  aggregationResult : WritableSignal<number | null> = signal<number | null>(null);
 
   selectedYear?: number;
   selectedMonth?: number;
 
   uploadSub: Subscription = new Subscription;
-  csvImportResult?: CsvImportResult | null;
+  csvImportResult : WritableSignal<CsvImportResult | null>= signal<CsvImportResult | null>(null);
 
   constructor() {
     this.requiredFileType = 'text/csv';
-    this.uploadProgress = 0;
   }
 
   onFileSelected(event: any) {
     const file:File = event.target.files[0];
 
     if (file) {
-      this.fileName = file.name;
+      this.fileName.set(file.name);
       const fileToUpload = new FormData();
 
       fileToUpload.append('csvFile', new Blob([file], { type: 'multipart/form-data;' }), file.name);
@@ -94,7 +93,7 @@ export class CsvImportComponent  {
       const upload$ = this.http
       .post<CsvImportResult>(this.baseUrl + "/api/v1/importCsvFileToDatabase", fileToUpload,
           {
-            reportProgress: true,
+            reportUploadProgress: true,
             observe: 'events'
           }
         )
@@ -103,24 +102,24 @@ export class CsvImportComponent  {
       this.uploadSub = upload$.subscribe(event => {
         if (HttpEventType.UploadProgress == event.type) {
           if (event.total) {
-            this.uploadProgress = Math.round(100 * (event.loaded / event.total));
+            this.uploadProgress.set(Math.round(100 * (event.loaded / event.total)));
           }
         } else if (HttpEventType.Response == event.type) {
-          this.csvImportResult = event.body;
+          this.csvImportResult.set(event.body);
         }
       })
     }
   }
 
   reset() {
-    this.uploadProgress = 0;
+    this.uploadProgress.set(0);
     this.uploadSub.unsubscribe();
   }
 
   aggregate(): void {
     if (this.selectedYear && this.selectedMonth) {
       this.summaryPerDayEntryService.populateSummaryPerDayForYearAndMonth(this.selectedYear, this.selectedMonth).subscribe(data => {
-        this.aggregationResult = data;
+        this.aggregationResult.set(data);
       })
     }
   }
